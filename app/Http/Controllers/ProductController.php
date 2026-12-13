@@ -59,4 +59,18 @@ class ProductController extends Controller
 
         return redirect('/product')->with('message', 'Data Berhasil Ditambahkan');
     }
-}
+
+    public function destroy($id)
+    {   
+    $produk = Product::findOrFail($id);
+    $produk->delete();
+
+    return redirect('/product')->with('message', 'Data Berhasil Dihapus');
+    }
+
+    public function show($id)
+    {
+    $produk = Product::findOrFail($id);
+    return view('pages.product.detail', ['detail_produk' => $produk]);
+    }
+}   

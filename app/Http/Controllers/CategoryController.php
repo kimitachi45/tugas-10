@@ -17,7 +17,7 @@ class CategoryController extends Controller
     return view('pages.category.show', [
         'kategori' => $data_kategori,
     ]);
-}
+}   
 
     /**
      * Show the form for creating a new resource.
@@ -62,8 +62,11 @@ class CategoryController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+    $produk = Product::findOrFail($id);
+    $produk->delete();
+
+    return redirect('/product')->with('message', 'Data Berhasil Dihapus');
     }
 }
